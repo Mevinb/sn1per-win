@@ -1,0 +1,62 @@
+# Sn1per Windows Port - Git Ignore File
+
+# Scan output and temporary files
+loot/
+logs/
+*.log
+*.tmp
+temp/
+output/
+reports/
+screenshots/
+
+# PowerShell specific
+*.ps1~
+*.psm1~
+
+# Windows specific
+Thumbs.db
+Desktop.ini
+*.lnk
+
+# Scan results and sensitive data
+*.xml
+*.html
+nmap_*
+scan_*
+domains_*
+subdomains_*
+wayback_*
+
+# Configuration files with potential sensitive data
+*.conf.local
+*.config.local
+
+# Docker volumes and containers
+.docker/
+docker-data/
+
+# IDE and editor files
+.vscode/
+.vs/
+*.suo
+*.user
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Compressed files
+*.zip
+*.tar.gz
+*.7z
+
+# System files
+.DS_Store
+*.swp
+*.swo
+
+# Keep structure but ignore content in some directories
+!loot/README.md
+!logs/.gitkeep

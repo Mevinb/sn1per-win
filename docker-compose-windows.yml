@@ -1,0 +1,210 @@
+# Docker Compose for Sn1per Windows
+# Provides Linux-based security tools via Docker containers
+version: '3.8'
+
+services:
+  # Nmap container for advanced scanning
+  nmap:
+    image: instrumentisto/nmap:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    profiles:
+      - nmap
+    
+  # Nuclei vulnerability scanner
+  nuclei:
+    image: projectdiscovery/nuclei:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+      - ./templates:/home/nuclei/nuclei-templates
+    profiles:
+      - vuln
+    
+  # Nikto web scanner
+  nikto:
+    image: secfigo/nikto:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    profiles:
+      - web
+    
+  # SQLMap for SQL injection testing
+  sqlmap:
+    image: pwnsdx/sqlmap:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    profiles:
+      - web
+    
+  # Gobuster directory enumeration
+  gobuster:
+    image: oj9/gobuster:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+      - ./wordlists:/wordlists
+    profiles:
+      - web
+    
+  # WhatWeb technology detection
+  whatweb:
+    image: mpepping/whatweb:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    profiles:
+      - web
+    
+  # WAFW00F WAF detection
+  wafw00f:
+    image: secfigo/wafw00f:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    profiles:
+      - web
+    
+  # Dirb directory brute force
+  dirb:
+    image: webpwnized/dirb:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+      - ./wordlists:/wordlists
+    profiles:
+      - web
+    
+  # TheHarvester OSINT
+  theharvester:
+    image: kalilinux/kali-rolling:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    entrypoint: |
+      bash -c "
+        apt-get update && 
+        apt-get install -y theharvester &&
+        theharvester $$@
+      "
+    profiles:
+      - osint
+    
+  # Amass subdomain enumeration
+  amass:
+    image: caffix/amass:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    profiles:
+      - osint
+    
+  # Subfinder subdomain discovery
+  subfinder:
+    image: projectdiscovery/subfinder:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    profiles:
+      - osint
+    
+  # HTTProbe for checking HTTP services
+  httprobe:
+    image: tomnomnom/httprobe:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    profiles:
+      - web
+    
+  # Aquatone for web screenshot
+  aquatone:
+    image: michenriksen/aquatone:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    environment:
+      - DISPLAY=${DISPLAY}
+    profiles:
+      - web
+    
+  # Masscan for fast port scanning
+  masscan:
+    image: ivre/masscan:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    privileged: true
+    profiles:
+      - scan
+    
+  # Rustscan for fast port discovery
+  rustscan:
+    image: rustscan/rustscan:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    profiles:
+      - scan
+    
+  # Ffuf web fuzzer
+  ffuf:
+    image: secsi/ffuf:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+      - ./wordlists:/wordlists
+    profiles:
+      - web
+    
+  # Dirsearch directory search
+  dirsearch:
+    image: cytopia/dirsearch:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    profiles:
+      - web
+    
+  # Enum4linux SMB enumeration
+  enum4linux:
+    image: kalilinux/kali-rolling:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    entrypoint: |
+      bash -c "
+        apt-get update && 
+        apt-get install -y enum4linux &&
+        enum4linux $$@
+      "
+    profiles:
+      - smb
+    
+  # SMBCLIENT for SMB testing
+  smbclient:
+    image: kalilinux/kali-rolling:latest
+    network_mode: host
+    volumes:
+      - ./loot:/output
+    entrypoint: |
+      bash -c "
+        apt-get update && 
+        apt-get install -y smbclient &&
+        smbclient $$@
+      "
+    profiles:
+      - smb
+
+volumes:
+  loot_data:
+    driver: local
+  templates_data:
+    driver: local
+
+networks:
+  default:
+    driver: bridge
